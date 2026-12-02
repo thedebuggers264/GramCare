@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Emergency{% endblock %}
+{% block content %}
+
+<div class="text-center">
+    <h2 class="text-danger">🚨 Emergency Contacts</h2>
+    <p class="text-muted">Tap to call. Replace these with the correct numbers for your region/demo.</p>
+
+    <div class="row justify-content-center g-3 mt-3">
+        <div class="col-md-4">
+            <a href="tel:108" class="btn btn-danger btn-lg w-100 py-4">
+                🚑 Ambulance<br><span class="fs-3">108</span>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="tel:104" class="btn btn-warning btn-lg w-100 py-4">
+                🏥 Health Helpline<br><span class="fs-3">104</span>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="tel:100" class="btn btn-dark btn-lg w-100 py-4">
+                👮 Police<br><span class="fs-3">100</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h5>Request a Doctor Callback</h5>
+        <p class="text-muted">Simulated escalation feature — logs a request for a professional to follow up.</p>
+        <a href="{{ url_for('appointments') }}" class="btn btn-outline-primary">Request Callback</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Home - GramCare{% endblock %}
+{% block content %}
+
+<section class="gc-hero">
+    <div class="gc-hero-shape" aria-hidden="true"></div>
+    <div class="gc-hero-shape gc-hero-shape-2" aria-hidden="true"></div>
+    <div class="gc-hero-content">
+        <span class="gc-eyebrow">Non-diagnostic health assistant</span>
+        <h1>Healthcare guidance, right where you live.</h1>
+        <p>
+            Ask health questions, find nearby hospitals, book appointments, and never
+            miss a medicine or checkup — one simple assistant built for rural and
+            remote communities.
+        </p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{{ url_for('chatbot') }}" class="gc-btn gc-btn-marigold">Start a health chat →</a>
+            <a href="{{ url_for('locator') }}" class="gc-btn gc-btn-ghost">Find a hospital</a>
+        </div>
+    </div>
+</section>
+
+<h2 class="gc-journey-title">Your path to care</h2>
+<p class="gc-journey-sub">Five simple stops, whenever you need them.</p>
+
+<div class="gc-journey">
+    <div class="gc-journey-item">
+        <div class="gc-journey-node">1</div>
+        <div class="gc-journey-content">
+            <h3>Health Chat</h3>
+            <p>Ask a question in simple language and get safe, general guidance.</p>
+            <a href="{{ url_for('chatbot') }}">Open chat →</a>
+        </div>
+    </div>
+
+    <div class="gc-journey-item">
+        <div class="gc-journey-node">2</div>
+        <div class="gc-journey-content">
+            <h3>Find a Hospital</h3>
+            <p>Locate the nearest hospital, PHC, or clinic near you.</p>
+            <a href="{{ url_for('locator') }}">Locate now →</a>
+        </div>
+    </div>
+
+    <div class="gc-journey-item">
+        <div class="gc-journey-node">3</div>
+        <div class="gc-journey-content">
+            <h3>Appointments</h3>
+            <p>Request an appointment with a healthcare professional.</p>
+            <a href="{{ url_for('appointments') }}">Book now →</a>
+        </div>
+    </div>
+
+    <div class="gc-journey-item">
+        <div class="gc-journey-node">4</div>
+        <div class="gc-journey-content">
+            <h3>Reminders</h3>
+            <p>Set reminders so you never miss medicine or a checkup.</p>
+            <a href="{{ url_for('reminders') }}">Set a reminder →</a>
+        </div>
+    </div>
+
+    <div class="gc-journey-item gc-journey-urgent">
+        <div class="gc-journey-node">!</div>
+        <div class="gc-journey-content">
+            <h3>Emergency</h3>
+            <p>Something urgent? Skip the queue — emergency contacts are always one tap away.</p>
+            <a href="{{ url_for('emergency') }}">View contacts →</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

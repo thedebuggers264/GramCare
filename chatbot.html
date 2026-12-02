@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Health Chat{% endblock %}
+{% block content %}
+
+<h2 class="gc-display">Health Information Chat</h2>
+<p class="text-muted">This is general guidance only, not a diagnosis. For anything serious, please book an appointment.</p>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <label for="voiceLang" class="mb-0 small fw-semibold" style="color:var(--gc-ink);">Voice input language</label>
+            <select id="voiceLang" class="form-select form-select-sm" style="width:auto;">
+                <option value="en-IN">English</option>
+                <option value="hi-IN">हिंदी (Hindi)</option>
+                <option value="ta-IN">தமிழ் (Tamil)</option>
+            </select>
+        </div>
+
+        <div id="chatWindow" class="mb-3 p-3 bg-light rounded" style="height:300px; overflow-y:auto;">
+            <!-- messages appear here -->
+        </div>
+
+        <form id="chatForm" class="d-flex gap-2">
+            <input type="text" id="messageInput" class="form-control" placeholder="Type your question (e.g. fever, cough)...">
+            <button type="button" id="voiceBtn" class="btn btn-outline-secondary" title="Speak your question">🎤</button>
+            <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+        <p id="voiceStatus" class="small text-muted mt-2 mb-0"></p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

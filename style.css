@@ -1,0 +1,416 @@
+/* ==========================================================
+   GramCare design tokens
+   ========================================================== */
+:root {
+  --gc-ink: #0B4F4A;        /* primary — trust, medical */
+  --gc-leaf: #1B8A73;       /* secondary — health, growth */
+  --gc-marigold: #E8A33D;   /* accent — warmth, visibility */
+  --gc-clay: #B65C38;       /* urgent accent — emergency only */
+  --gc-paper: #FBF6EC;      /* background */
+  --gc-paper-dim: #F1E8D8;  /* recessed panels */
+  --gc-text: #22201B;       /* body text */
+  --gc-text-soft: #5C574A;  /* secondary text */
+  --gc-line: #E4D9C2;       /* hairlines / borders */
+  --gc-white: #FFFFFF;
+
+  --gc-font-display: "Fraunces", Georgia, serif;
+  --gc-font-body: "Work Sans", -apple-system, Segoe UI, sans-serif;
+  --gc-font-mono: "IBM Plex Mono", monospace;
+
+  --gc-radius: 16px;
+  --gc-radius-sm: 10px;
+  --gc-shadow: 0 4px 20px rgba(11, 79, 74, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+html, body {
+  background-color: var(--gc-paper);
+  color: var(--gc-text);
+  font-family: var(--gc-font-body);
+}
+
+h1, h2, h3, h4, .gc-display {
+  font-family: var(--gc-font-display);
+  color: var(--gc-ink);
+  font-weight: 600;
+}
+
+a { color: var(--gc-leaf); }
+a:hover { color: var(--gc-ink); }
+
+:focus-visible {
+  outline: 3px solid var(--gc-marigold);
+  outline-offset: 2px;
+}
+
+.gc-eyebrow {
+  font-family: var(--gc-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gc-leaf);
+  font-weight: 600;
+}
+
+/* ==========================================================
+   Navbar
+   ========================================================== */
+.gc-nav {
+  background-color: var(--gc-ink);
+  padding: 0.6rem 0;
+}
+
+.gc-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.gc-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.gc-brand-mark { display: inline-flex; }
+
+.gc-brand-text {
+  font-family: var(--gc-font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--gc-white);
+}
+
+.gc-toggler {
+  border-color: rgba(255,255,255,0.4);
+}
+
+.gc-nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.4rem 0 0;
+}
+
+.gc-nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gc-nav-links a:hover {
+  background-color: rgba(255,255,255,0.12);
+  color: var(--gc-white);
+}
+
+.gc-nav-emergency {
+  background-color: var(--gc-clay);
+  color: var(--gc-white) !important;
+  font-weight: 600 !important;
+}
+
+.gc-nav-emergency:hover {
+  background-color: #9c4a2c !important;
+}
+
+/* ==========================================================
+   Layout / footer
+   ========================================================== */
+.gc-main { padding-top: 2.2rem; padding-bottom: 3rem; min-height: 60vh; }
+
+.gc-footer {
+  border-top: 1px solid var(--gc-line);
+  padding: 1.4rem 0;
+  margin-top: 2rem;
+}
+
+.gc-footer p {
+  text-align: center;
+  color: var(--gc-text-soft);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.gc-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--gc-radius);
+  background-color: var(--gc-ink);
+  padding: 3rem 2.4rem;
+  margin-bottom: 3rem;
+}
+
+.gc-hero-shape {
+  position: absolute;
+  top: -40%;
+  right: -12%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background-color: var(--gc-leaf);
+  opacity: 0.55;
+}
+
+.gc-hero-shape.gc-hero-shape-2 {
+  top: auto;
+  bottom: -55%;
+  right: 8%;
+  width: 260px;
+  height: 260px;
+  background-color: var(--gc-marigold);
+  opacity: 0.35;
+}
+
+.gc-hero-content { position: relative; z-index: 1; max-width: 640px; }
+
+.gc-hero .gc-eyebrow { color: var(--gc-marigold); }
+
+.gc-hero h1 {
+  color: var(--gc-white);
+  font-size: 2.6rem;
+  line-height: 1.15;
+  margin: 0.5rem 0 1rem;
+}
+
+.gc-hero p {
+  color: rgba(255,255,255,0.82);
+  font-size: 1.1rem;
+  margin-bottom: 1.6rem;
+}
+
+/* ==========================================================
+   Buttons
+   ========================================================== */
+.gc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--gc-font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gc-btn:hover { transform: translateY(-1px); }
+
+.gc-btn-marigold {
+  background-color: var(--gc-marigold);
+  color: var(--gc-ink);
+}
+
+.gc-btn-ghost {
+  background-color: transparent;
+  color: var(--gc-white);
+  border: 1.5px solid rgba(255,255,255,0.5);
+}
+
+.gc-btn-ghost:hover { color: var(--gc-white); border-color: var(--gc-white); }
+
+/* Re-skin Bootstrap buttons so inner pages need no markup changes */
+.btn-primary {
+  background-color: var(--gc-ink) !important;
+  border-color: var(--gc-ink) !important;
+}
+.btn-primary:hover { background-color: #083a36 !important; border-color: #083a36 !important; }
+
+.btn-outline-primary {
+  color: var(--gc-ink) !important;
+  border-color: var(--gc-ink) !important;
+}
+.btn-outline-primary:hover { background-color: var(--gc-ink) !important; color: var(--gc-white) !important; }
+
+.btn-danger { background-color: var(--gc-clay) !important; border-color: var(--gc-clay) !important; }
+.btn-outline-danger { color: var(--gc-clay) !important; border-color: var(--gc-clay) !important; }
+.btn-outline-danger:hover { background-color: var(--gc-clay) !important; color: var(--gc-white) !important; }
+.btn-outline-secondary { color: var(--gc-ink) !important; border-color: var(--gc-line) !important; }
+.btn-warning { background-color: var(--gc-marigold) !important; border-color: var(--gc-marigold) !important; color: var(--gc-ink) !important; }
+.btn-dark { background-color: var(--gc-ink) !important; border-color: var(--gc-ink) !important; }
+.text-danger { color: var(--gc-clay) !important; }
+
+/* ==========================================================
+   Journey ("path to care") — homepage signature element
+   ========================================================== */
+.gc-journey-title { margin-bottom: 0.3rem; }
+.gc-journey-sub { color: var(--gc-text-soft); margin-bottom: 2.2rem; }
+
+.gc-journey {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.gc-journey::before {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 8px;
+  bottom: 8px;
+  width: 0;
+  border-left: 3px dashed var(--gc-line);
+}
+
+.gc-journey-item {
+  position: relative;
+  display: flex;
+  gap: 1.3rem;
+  align-items: flex-start;
+  background-color: var(--gc-white);
+  border: 1px solid var(--gc-line);
+  border-radius: var(--gc-radius);
+  padding: 1.3rem 1.5rem;
+  box-shadow: var(--gc-shadow);
+}
+
+.gc-journey-item.gc-journey-urgent {
+  border-color: var(--gc-clay);
+  background-color: #FBEEE8;
+}
+
+.gc-journey-node {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--gc-leaf);
+  color: var(--gc-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--gc-font-mono);
+  font-weight: 600;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.gc-journey-urgent .gc-journey-node { background-color: var(--gc-clay); }
+
+.gc-journey-content h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+}
+
+.gc-journey-content p {
+  color: var(--gc-text-soft);
+  margin: 0 0 0.6rem;
+  font-size: 0.94rem;
+}
+
+.gc-journey-content a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ==========================================================
+   Cards, tables, lists (inner pages)
+   ========================================================== */
+.card {
+  border: 1px solid var(--gc-line) !important;
+  border-radius: var(--gc-radius-sm) !important;
+  box-shadow: var(--gc-shadow);
+}
+
+.card-title { font-family: var(--gc-font-display); color: var(--gc-ink); }
+
+.table { background-color: var(--gc-white); }
+.table thead.table-light th {
+  background-color: var(--gc-paper-dim) !important;
+  color: var(--gc-ink);
+  font-family: var(--gc-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.list-group-item { border-color: var(--gc-line) !important; }
+
+.badge.bg-success { background-color: var(--gc-leaf) !important; }
+.badge.bg-danger { background-color: var(--gc-clay) !important; }
+.badge.bg-secondary { background-color: var(--gc-text-soft) !important; }
+
+form label.form-label { font-weight: 600; color: var(--gc-ink); font-size: 0.9rem; }
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--gc-leaf);
+  box-shadow: 0 0 0 0.2rem rgba(27, 138, 115, 0.2);
+}
+
+/* ==========================================================
+   Chat window
+   ========================================================== */
+#chatWindow .msg {
+  margin-bottom: 10px;
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+#chatWindow .msg.user {
+  background-color: var(--gc-ink);
+  color: var(--gc-white);
+  margin-left: auto;
+  text-align: right;
+  border-bottom-right-radius: 4px;
+}
+
+#chatWindow .msg.bot {
+  background-color: var(--gc-paper-dim);
+  color: var(--gc-text);
+  border-bottom-left-radius: 4px;
+}
+
+/* ==========================================================
+   Emergency page
+   ========================================================== */
+.gc-emergency-btn {
+  border-radius: var(--gc-radius);
+  border: none;
+  font-family: var(--gc-font-body);
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 991px) {
+  .gc-nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    padding-bottom: 0.6rem;
+  }
+  .gc-nav-links a { display: block; width: 100%; }
+  .gc-hero h1 { font-size: 2rem; }
+  .gc-hero { padding: 2.2rem 1.5rem; }
+}
+
+@media (max-width: 575px) {
+  .gc-journey::before { left: 22px; }
+  .gc-journey-node { width: 44px; height: 44px; font-size: 0.95rem; }
+  .gc-journey-item { padding: 1rem; gap: 0.9rem; }
+}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+
+<h2>📅 Book an Appointment</h2>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Patient Name</label>
+                    <input type="text" name="patient_name" class="form-control" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Age</label>
+                    <input type="number" name="age" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Preferred Date</label>
+                    <input type="date" name="preferred_date" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Reason for Visit</label>
+                    <textarea name="reason" class="form-control" rows="2" placeholder="e.g. general checkup, fever follow-up"></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Request Appointment</button>
+        </form>
+    </div>
+</div>
+
+<h4>Your Requests</h4>
+<table class="table table-bordered bg-white">
+    <thead class="table-light">
+        <tr>
+            <th>Patient</th>
+            <th>Age</th>
+            <th>Reason</th>
+            <th>Preferred Date</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a['patient_name'] }}</td>
+            <td>{{ a['age'] }}</td>
+            <td>{{ a['reason'] }}</td>
+            <td>{{ a['preferred_date'] }}</td>
+            <td>
+                {% if a['status'] == 'Cancelled' %}
+                    <span class="badge bg-danger">Cancelled</span>
+                {% else %}
+                    <span class="badge bg-success">{{ a['status'] }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if a['status'] != 'Cancelled' %}
+                <form method="POST" action="{{ url_for('cancel_appointment', appointment_id=a['id']) }}">
+                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">No appointments yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
